@@ -1,0 +1,10 @@
+# Core Machine Learning libraries (Stages 1-6)
+numpy==2.6.0
+pandas==3.1.2
+matplotlib==3.11.2
+scikit-learn==1.10.0
+joblib==1.6.0
+
+# Web API & server libraries (Stage 7)
+fastapi==0.170.2
+uvicorn==0.58.0

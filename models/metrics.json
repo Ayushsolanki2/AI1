@@ -1,0 +1,58 @@
+{
+  "best_model": "Poly (deg=2) + Ridge",
+  "features": [
+    "hours_studied",
+    "attendance_pct",
+    "sleep_hours",
+    "previous_score",
+    "practice_tests"
+  ],
+  "target": "final_score",
+  "metrics": {
+    "model": "Poly (deg=2) + Ridge",
+    "train_r2": 0.9281,
+    "cv_r2": 0.9112,
+    "cv_rmse": 3.829,
+    "test_mae": 3.273,
+    "test_rmse": 4.308,
+    "test_r2": 0.9
+  },
+  "all_models": [
+    {
+      "model": "Linear Regression (Baseline)",
+      "train_r2": 0.9178,
+      "cv_r2": 0.9092,
+      "cv_rmse": 3.865,
+      "test_mae": 3.204,
+      "test_rmse": 4.247,
+      "test_r2": 0.9028
+    },
+    {
+      "model": "Poly (deg=2) + Ridge",
+      "train_r2": 0.9281,
+      "cv_r2": 0.9112,
+      "cv_rmse": 3.829,
+      "test_mae": 3.273,
+      "test_rmse": 4.308,
+      "test_r2": 0.9
+    },
+    {
+      "model": "Decision Tree (Overfit Demo)",
+      "train_r2": 1.0,
+      "cv_r2": 0.6662,
+      "cv_rmse": 7.473,
+      "test_mae": 5.99,
+      "test_rmse": 7.592,
+      "test_r2": 0.6893
+    },
+    {
+      "model": "Random Forest (Tuned)",
+      "train_r2": 0.9692,
+      "cv_r2": 0.8369,
+      "cv_rmse": 5.145,
+      "test_mae": 4.639,
+      "test_rmse": 5.522,
+      "test_r2": 0.8357
+    }
+  ]
+}

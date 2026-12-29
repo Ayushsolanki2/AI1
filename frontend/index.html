@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Student Exam Score Predictor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <span class="badge" id="model-badge">Loading model info…</span>
+      <h1>Smart Student Exam Score Predictor</h1>
+      <p class="subtitle">
+        Enter a student's daily study habits to predict their expected final exam score (0–100).
+      </p>
+    </header>
+
+    <section class="grid">
+      <form id="predict-form" class="card">
+        <h2>Student Habits</h2>
+
+        <label class="field">
+          <span>Daily Study Hours <em>(0 – 16)</em></span>
+          <input type="number" id="hours_studied" name="hours_studied" min="0" max="16" step="0.1" value="6.5" required />
+        </label>
+
+        <label class="field">
+          <span>Attendance % <em>(0 – 100)</em></span>
+          <input type="number" id="attendance_pct" name="attendance_pct" min="0" max="100" step="0.5" value="88" required />
+        </label>
+
+        <label class="field">
+          <span>Average Sleep Hours <em>(0 – 14)</em></span>
+          <input type="number" id="sleep_hours" name="sleep_hours" min="0" max="14" step="0.1" value="7.5" required />
+        </label>
+
+        <label class="field">
+          <span>Previous Exam Score <em>(0 – 100)</em></span>
+          <input type="number" id="previous_score" name="previous_score" min="0" max="100" step="0.5" value="76" required />
+        </label>
+
+        <label class="field">
+          <span>Practice Tests Completed <em>(0 – 50)</em></span>
+          <input type="number" id="practice_tests" name="practice_tests" min="0" max="50" step="1" value="8" required />
+        </label>
+
+        <button type="submit" id="submit-btn">Predict Final Score</button>
+        <p class="error" id="error-msg" role="alert" hidden></p>
+      </form>
+
+      <aside class="card result-card">
+        <h2>Predicted Score</h2>
+
+        <div class="score-display">
+          <span id="score-value">--</span>
+          <span class="score-max">/ 100</span>
+        </div>
+
+        <div class="meter">
+          <div class="meter-fill" id="meter-fill" style="width: 0%;"></div>
+        </div>
+
+        <div class="band-pill" id="band-pill">Ready to predict</div>
+
+        <p class="tip" id="tip-text">
+          Fill in the form and click <strong>Predict Final Score</strong> to call your FastAPI ML model.
+        </p>
+
+        <div class="meta-box">
+          <div><strong>API Status:</strong> <span id="api-status">Checking…</span></div>
+          <div><strong>CV Error (RMSE):</strong> <span id="cv-rmse">—</span></div>
+          <div><strong>Unseen Test R²:</strong> <span id="test-r2">—</span></div>
+          <div class="docs-link">
+            <a href="/docs" target="_blank" rel="noopener">Open Interactive API Docs (/docs) ↗</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
